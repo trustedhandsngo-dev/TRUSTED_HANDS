@@ -1,0 +1,29 @@
+# Render blueprint for the API. The website is deployed separately (see docs/deployment-guide.md).
+# Values marked "sync: false" are typed into the Render dashboard and never stored in the repository.
+services:
+  - type: web
+    name: ngo-platform-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: '22' }
+      - { key: MONGODB_URI, sync: false }
+      - { key: JWT_ACCESS_SECRET, generateValue: true }
+      - { key: JWT_REFRESH_SECRET, generateValue: true }
+      # Copy this generated value to a password manager: backups and encrypted fields depend on it.
+      - { key: DATA_ENCRYPTION_KEY, generateValue: true }
+      - { key: FRONTEND_URL, sync: false }
+      - { key: BACKEND_URL, sync: false }
+      - { key: TRUST_PROXY, value: '2' }
+      - { key: COOKIE_SECURE, value: 'true' }
+      - { key: CLOUDINARY_CLOUD_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }
+      - { key: BREVO_API_KEY, sync: false }
+      - { key: BREVO_SENDER_EMAIL, sync: false }
+      - { key: BREVO_SENDER_NAME, sync: false }
+      - { key: ADMIN_SETUP_SECRET, sync: false }

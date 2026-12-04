@@ -1,0 +1,29 @@
+
+
+
+
+
+node_modules/
+dist/
+coverage/
+
+# Settings and secrets. Only the *.example files are committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data created while running
+uploads/
+backups/
+*.ngobak
+*.log
+
+# Browser tests
+e2e/results/
+e2e/report/
+e2e/.uploads/
+e2e/.backups/
+
+.DS_Store

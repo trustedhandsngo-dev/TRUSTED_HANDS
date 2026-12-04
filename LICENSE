@@ -1,0 +1,22 @@
+LICENSING NOTICE
+
+No open-source or commercial licence has been chosen for the application code in this project.
+Choosing one is the owner's decision. Until a licence is added, treat the code as
+"all rights reserved" by the organisation that commissioned it.
+
+Before publishing or sharing the code:
+  1. Decide who owns it.
+  2. Replace this file with your chosen licence (for example MIT, Apache-2.0, AGPL-3.0,
+     or a private licence). Seek legal advice if unsure.
+
+Third-party components keep their own licences, found in each package under node_modules
+after installation. Notable cases:
+  - sharp downloads libvips, which is licensed under LGPL-3.0-or-later.
+  - jszip (used by exceljs) is offered under MIT or GPL-3.0; MIT may be chosen.
+  - The Inter, Manrope and Noto Sans Devanagari fonts use the SIL Open Font License 1.1.
+  - DejaVu fonts have their own permissive licence.
+
+The sample illustrations, sample videos and sample logo in backend/seed-assets were generated
+for this project for demonstration and are meant to be replaced with the organisation's own media.
+
+This notice is not legal advice.

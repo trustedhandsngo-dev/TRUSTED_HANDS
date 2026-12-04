@@ -1,0 +1,15 @@
+# The images are built from backend/ and frontend/, which have their own ignore files. This one
+# protects any build that is started from the project root.
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/uploads
+**/backups
+**/dist
+**/coverage
+e2e/results
+e2e/report
+e2e/.uploads
+e2e/.backups
+.git
