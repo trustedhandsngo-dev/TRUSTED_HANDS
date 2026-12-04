@@ -454,8 +454,10 @@ test('contact form and newsletter reach the dashboard', async ({ page, newPage }
   await open(page, '/admin/inquiries');
   await page.getByRole('searchbox', { name: /Search inquirys|Search inquiries/ }).fill(subject);
   await page.getByRole('link', { name: `Open ${subject}` }).click();
-  await field(page, 'Status').selectOption({ index: 2 });
-  await field(page, 'Add an internal note').fill('Offered Tuesday morning.');
+await expect(page).toHaveURL(/\/admin\/inquiries\/[a-f0-9]+$/);
+await expect(page.getByRole('heading', { name: subject })).toBeVisible();
+await field(page, 'Status').selectOption({ index: 2 });
+await field(page, 'Add an internal note').fill('Offered Tuesday morning.');
   await page.getByRole('button', { name: 'Save update' }).click();
   await expect(page.getByText('Offered Tuesday morning.')).toBeVisible();
 
