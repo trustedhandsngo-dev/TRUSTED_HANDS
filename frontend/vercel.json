@@ -4,13 +4,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://REPLACE-WITH-YOUR-API-HOST/api/:path*" },
-    { "source": "/sitemap.xml", "destination": "https://REPLACE-WITH-YOUR-API-HOST/sitemap.xml" },
-    { "source": "/robots.txt", "destination": "https://REPLACE-WITH-YOUR-API-HOST/robots.txt" },
+    { "source": "/api/:path*", "destination": "https://trusted-hands.onrender.com/api/:path*" },
+    { "source": "/sitemap.xml", "destination": "https://trusted-hands.onrender.com/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "https://trusted-hands.onrender.com/robots.txt" },
     {
       "source": "/:path((?!assets/|api/).*)",
       "has": [{ "type": "header", "key": "user-agent", "value": ".*([Gg]ooglebot|[Bb]ingbot|DuckDuckBot|Applebot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Slackbot|Discordbot|Pinterestbot).*" }],
-      "destination": "https://REPLACE-WITH-YOUR-API-HOST/api/v1/seo/render?path=/:path"
+      "destination": "https://trusted-hands.onrender.com/api/v1/seo/render?path=/:path"
     },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ],
