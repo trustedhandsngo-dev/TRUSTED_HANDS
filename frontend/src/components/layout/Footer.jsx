@@ -79,7 +79,6 @@
 //   );
 // }
 
-
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion, useReducedMotion } from 'motion/react';
@@ -213,6 +212,35 @@ export function SocialLinks({ social, className }) {
   );
 }
 
+/* ---------- Fallbacks: used only when the server sends nothing ---------- */
+
+// Put your real details between the quotes. Details saved in the admin panel take priority.
+const FALLBACK_CONTACT = {
+  address: '',
+  phone: '',
+  email: '',
+  officeHours: '',
+};
+
+const FALLBACK_QUICK = [
+  { label: 'About us', url: '/about' },
+  { label: 'Campaigns', url: '/campaigns' },
+  { label: 'Donate', url: '/donate' },
+  { label: 'Volunteer', url: '/volunteer' },
+  { label: 'Digital library', url: '/library' },
+  { label: 'Contact', url: '/contact' },
+];
+
+const FALLBACK_LEGAL = [
+  { label: 'Privacy Policy', url: '/privacy-policy' },
+  { label: 'Terms', url: '/terms' },
+  { label: 'Donation Policy', url: '/donation-policy' },
+  { label: 'Refund Policy', url: '/refund-policy' },
+  { label: 'Volunteer Guidelines', url: '/volunteer-guidelines' },
+  { label: 'Disclaimer', url: '/disclaimer' },
+  { label: 'FAQ', url: '/faq' },
+];
+
 /* ---------- Footer ---------- */
 
 function Column({ title, children }) {
@@ -224,8 +252,11 @@ export function Footer() {
   const dispatch = useDispatch();
   const organization = useSelector((s) => s.organization.data);
   const campaigns = useSelector((s) => s.campaign.data);
-  const quick = useNavigationLinks('footer');
-  const legal = useNavigationLinks('legal');
+  const managedQuick = useNavigationLinks('footer');
+  const managedLegal = useNavigationLinks('legal');
+  const quick = managedQuick.length ? managedQuick : FALLBACK_QUICK;
+  const legal = managedLegal.length ? managedLegal : FALLBACK_LEGAL;
+  const contact = Object.fromEntries(Object.entries(FALLBACK_CONTACT).map(([key, value]) => [key, organization?.[key] || value]));
   const { reduced, col, list, li } = useMotionSet();
   useEffect(() => { dispatch(fetchCampaignOptions()); }, [dispatch]);
 
@@ -274,10 +305,10 @@ export function Footer() {
           <Brand variant="footer" />
           {organization?.footerText && <p className="mt-4 max-w-sm text-sm text-white/80">{organization.footerText}</p>}
           <motion.ul className="mt-4 space-y-2 text-sm text-white/85" variants={list}>
-            {organization?.address && <motion.li variants={li} className="group flex gap-2"><MapPin className={iconHover} aria-hidden="true" /><span>{organization.address}</span></motion.li>}
-            {organization?.phone && <motion.li variants={li} className="group flex gap-2"><Phone className={iconHover} aria-hidden="true" /><a className="hover:underline" href={`tel:${organization.phone.replace(/[^\d+]/g, '')}`}>{organization.phone}</a></motion.li>}
-            {organization?.email && <motion.li variants={li} className="group flex gap-2"><Mail className={iconHover} aria-hidden="true" /><a className="break-all hover:underline" href={`mailto:${organization.email}`}>{organization.email}</a></motion.li>}
-            {organization?.officeHours && <motion.li variants={li} className="group flex gap-2"><Clock className={iconHover} aria-hidden="true" /><span>{organization.officeHours}</span></motion.li>}
+            {contact.address && <motion.li variants={li} className="group flex gap-2"><MapPin className={iconHover} aria-hidden="true" /><span>{contact.address}</span></motion.li>}
+            {contact.phone && <motion.li variants={li} className="group flex gap-2"><Phone className={iconHover} aria-hidden="true" /><a className="hover:underline" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a></motion.li>}
+            {contact.email && <motion.li variants={li} className="group flex gap-2"><Mail className={iconHover} aria-hidden="true" /><a className="break-all hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></motion.li>}
+            {contact.officeHours && <motion.li variants={li} className="group flex gap-2"><Clock className={iconHover} aria-hidden="true" /><span>{contact.officeHours}</span></motion.li>}
           </motion.ul>
           <SocialLinks social={organization?.social} className={undefined} />
         </motion.div>
@@ -287,6 +318,7 @@ export function Footer() {
             {quick.map((link) => <motion.li key={link.url} variants={li}><SmartLink to={link.url} className={footLink}>{link.label}</SmartLink></motion.li>)}
             <motion.li variants={li}><SmartLink to="/volunteer/login" className={footLink}>Volunteer sign in</SmartLink></motion.li>
             <motion.li variants={li}><SmartLink to="/donate/confirmation" className={footLink}>Check donation status</SmartLink></motion.li>
+            <motion.li variants={li}><SmartLink to="/admin/login" className={footLink}>Admin login</SmartLink></motion.li>
           </motion.ul>
         </Column>
 
