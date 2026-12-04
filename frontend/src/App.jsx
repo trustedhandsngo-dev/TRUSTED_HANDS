@@ -7,7 +7,7 @@ import { useAppBootstrap } from '@/app/useAppBootstrap';
 
 export default function App() {
   useAppBootstrap();
-  const router = useMemo(() => createBrowserRouter(routes), []);
+  const router = useMemo(() =>  createBrowserRouter(routes), []);  
   return (
     <MotionConfig reducedMotion="user">
       <RouterProvider router={router} />
