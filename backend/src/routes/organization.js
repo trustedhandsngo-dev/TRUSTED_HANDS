@@ -14,7 +14,7 @@ import { env } from '../config/env.js';
 import { ok } from '../utils/respond.js';
 import { badRequest, forbidden, notFound } from '../utils/ApiError.js';
 import { eventCard } from './events.js';
-import { bool, colour, email, httpUrl, idList, idParam, int, link, money, optionalId, optionalText, text } from '../validators/common.js';
+import { bool, colour, email, httpUrl, idList, idParam, int, link, money, objectId, optionalId, optionalText, text } from '../validators/common.js';
 
 const MEDIA_PATHS = ['logo', 'footerLogo', 'favicon', 'founder.photo', 'awards.image', 'registrations.document', 'photos', 'donation.upiQr', 'receipt.signature'];
 
@@ -203,24 +203,25 @@ async function sectionData(section) {
 
 export const homeRoutes = Router();
 homeRoutes.get('/', async (_req, res) => {
-  const sections = await HomeSection.find({ enabled: true }).sort('displayOrder createdAt').populate(['image', 'video', 'items.image']);
+  const sections = await HomeSection.find({ enabled: true }).sort('displayOrder createdAt').populate(['image', 'video', 'items.image', 'reels.video', 'reels.cover']);
   const data = await Promise.all(sections.map(sectionData));
   return ok(res, sections.map((s, i) => ({ ...s.toJSON(), data: data[i] })));
 });
 /** Renders one section, enabled or not, exactly as the homepage would receive it. */
 homeRoutes.get('/manage/:id/preview', ...staff('content.manage'), validate({ params: idParam }), async (req, res) => {
-  const section = await HomeSection.findById(req.params.id).populate(['image', 'video', 'items.image']);
+  const section = await HomeSection.findById(req.params.id).populate(['image', 'video', 'items.image', 'reels.video', 'reels.cover']);
   if (!section) throw notFound('Section');
   return ok(res, { ...section.toJSON(), data: await sectionData(section) });
 });
 homeRoutes.use('/manage', manageRouter({
   model: HomeSection, name: 'home-section', view: ['content.manage'], manage: ['content.manage'], searchFields: ['title'],
   filters: { type: 'string', enabled: 'bool' }, defaultSort: 'displayOrder createdAt', orderable: true,
-  populate: ['image', 'video', 'items.image'], media: { image: ['image', 'items.image'], video: ['video'] },
+  populate: ['image', 'video', 'items.image', 'reels.video', 'reels.cover'], media: { image: ['image', 'items.image', 'reels.cover'], video: ['video', 'reels.video'] },
   schema: z.strictObject({
     type: z.enum(SECTION_TYPES), eyebrow: optionalText(100), title: optionalText(200), description: optionalText(1500), image: optionalId, video: optionalId,
     buttons: z.array(z.strictObject({ label: text(60), url: link, style: z.enum(['primary', 'secondary']) })).max(4).optional(),
     items: z.array(z.strictObject({ title: text(150), description: optionalText(800), value: optionalText(60), url: link.optional(), image: optionalId })).max(24).optional(),
+    reels: z.array(z.strictObject({ title: optionalText(150), video: objectId, cover: optionalId, url: link.or(z.literal('')).optional() })).max(5, 'At most 5 reels').optional(),
     featured: idList(24).optional(), limit: int(1, 12).optional(), background: z.enum(['paper', 'white', 'tint', 'dark']).optional(),
     enabled: bool.optional(), displayOrder: int().optional(),
   }),

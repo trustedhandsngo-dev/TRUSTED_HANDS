@@ -119,7 +119,7 @@ export async function withUploads(uploads, work) {
 
 const USAGE = [
   ['Organization', OrganizationInfo, ['logo', 'footerLogo', 'favicon', 'founder.photo', 'awards.image', 'registrations.document', 'photos', 'donation.upiQr', 'receipt.signature']],
-  ['Homepage', HomeSection, ['image', 'video', 'items.image']],
+  ['Homepage', HomeSection, ['image', 'video', 'items.image', 'reels.video', 'reels.cover']],
   ['Campaign', Campaign, ['coverImage', 'galleryImages', 'videos', 'updates.image']],
   ['Category', CampaignCategory, ['image']],
   ['Donation package', DonationPackage, ['image']],

@@ -108,6 +108,7 @@ export const HomeSection = model('HomeSection', makeSchema({
   video: ref('Media'),
   buttons: [buttonSchema],
   items: [{ title: str(150), description: str(800), value: str(60), url: str(300), image: ref('Media'), _id: false }],
+  reels: [{ title: str(150), video: ref('Media'), cover: ref('Media'), url: str(300), _id: false }],
   featured: [{ type: Schema.Types.ObjectId }],
   limit: { type: Number, default: 3, min: 1, max: 12 },
   background: { type: String, enum: ['paper', 'white', 'tint', 'dark'], default: 'paper' },
