@@ -357,7 +357,7 @@ const socialIcons = {
 /* ---------- Motion helpers (white tints and theme tokens only) ---------- */
 
 const ease = [0.22, 1, 0.36, 1];
-const inView = { once: true, amount: 0.12 };
+//const inView = { once: true, amount: 0.12 };
 
 const reveal = (reduced, { x = 0, y = 24 } = {}) => ({
   hidden: reduced ? {} : { opacity: 0, x, y },
