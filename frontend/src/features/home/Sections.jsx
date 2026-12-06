@@ -1930,6 +1930,7 @@ import { count } from '@/utils/format';
 import { cx } from '@/utils/cx';
 import { Reels } from './Reels';
 import { Donors } from './Donors';
+import { Slider, isFeaturedSet } from './Slider';
 
 const backgrounds = { paper: 'bg-paper', white: 'bg-white', tint: 'bg-tint', dark: 'on-dark bg-primary text-on-primary' };
 const grid3 = 'grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3';
@@ -2749,13 +2750,19 @@ export function HomeSection({ section, heroCampaign }) {
     case 'intro':
     case 'about': return <Intro section={section} />;
     case 'stats': return <Stats section={section} />;
-    case 'campaigns': return <Cards section={section} items={section.data} empty="New campaigns will be listed here.">{(items) => <Stagger className={grid3}>{items.map((c) => <Item key={c._id}><CampaignCard campaign={c} /></Item>)}</Stagger>}</Cards>;
+    case 'campaigns': return <Cards section={section} items={section.data} empty="New campaigns will be listed here.">{(items) => (isFeaturedSet(section, items)
+      ? <Reveal><Slider label="featured campaigns">{items.map((c) => <CampaignCard key={c._id} campaign={c} />)}</Slider></Reveal>
+      : <Stagger className={grid3}>{items.map((c) => <Item key={c._id}><CampaignCard campaign={c} /></Item>)}</Stagger>)}</Cards>;
     case 'steps': return <Steps section={section} />;
     case 'impact': return <Impact section={section} />;
     case 'occasions': return <Occasions section={section} />;
     case 'stories': return <Cards section={section} items={section.data} empty="Stories will appear here once published.">{(items) => <Stagger className={grid3}>{items.map((a) => <Item key={a._id}><NewsCard article={a} /></Item>)}</Stagger>}</Cards>;
-    case 'events': return <Cards section={section} items={section.data} empty="There are no upcoming events at the moment.">{(items) => <Stagger className="rule-list border-y border-line" gap={0.12}>{items.map((e) => <Item key={e._id} from={-60} lift={false}><EventCard event={e} /></Item>)}</Stagger>}</Cards>;
-    case 'news': return <Cards section={section} items={section.data} empty="News will appear here once published.">{(items) => <Stagger className={grid3}>{items.map((a) => <Item key={a._id}><NewsCard article={a} /></Item>)}</Stagger>}</Cards>;
+    case 'events': return <Cards section={section} items={section.data} empty="There are no upcoming events at the moment.">{(items) => (isFeaturedSet(section, items)
+      ? <Reveal><Slider label="featured events">{items.map((e) => <div key={e._id} className="h-full rounded-2xl bg-white p-5 text-ink shadow-lift ring-1 ring-black/5 [&>article]:py-0 sm:[&>article]:flex-col sm:[&>article>div:last-child]:flex-row"><EventCard event={e} /></div>)}</Slider></Reveal>
+      : <Stagger className="rule-list border-y border-line" gap={0.12}>{items.map((e) => <Item key={e._id} from={-60} lift={false}><EventCard event={e} /></Item>)}</Stagger>)}</Cards>;
+    case 'news': return <Cards section={section} items={section.data} empty="News will appear here once published.">{(items) => (isFeaturedSet(section, items)
+      ? <Reveal><Slider label="featured news">{items.map((a) => <NewsCard key={a._id} article={a} />)}</Slider></Reveal>
+      : <Stagger className={grid3}>{items.map((a) => <Item key={a._id}><NewsCard article={a} /></Item>)}</Stagger>)}</Cards>;
     case 'gallery': return <Cards section={section} items={section.data} empty="Photos will appear here once published.">{(items) => <Reveal scale={0.94}><GalleryGrid items={items} /></Reveal>}</Cards>;
     case 'testimonials': return <Testimonials section={section} />;
     case 'reels': return <Reels section={section} />;

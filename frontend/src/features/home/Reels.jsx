@@ -100,7 +100,7 @@ export function Reels({ section }) {
     <section aria-labelledby={section.title ? id : undefined} className={cx('section overflow-hidden', backgrounds[section.background] ?? backgrounds.paper)}>
       <div className="container-page">
         {section.title && <SectionHeading id={id} title={section.title} eyebrow={section.eyebrow} description={section.description} />}
-        <ul ref={track} onScroll={measure} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4">
+        <ul ref={track} onScroll={measure} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {reels.map((reel, i) => (
             <ReelCard key={`${reel.video._id}-${i}`} reel={reel} index={i} soundOn={sound === i} setSound={setSound} />
           ))}
