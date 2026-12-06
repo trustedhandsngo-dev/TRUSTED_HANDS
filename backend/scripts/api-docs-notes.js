@@ -107,7 +107,7 @@ export const NOTES = {
   ...manage('/packages', 'donation packages', { order: true, query: '`active`, `campaign`, `occasion`' }),
 
   'GET /donations/payment-details': 'UPI ID, QR, bank details, instructions, purposes and minimum amount.',
-  'POST /donations': 'Submit a payment for verification. Unknown fields are rejected; status is always Pending Verification; a package price is calculated by the server; a transaction reference can be used once. `website` is a spam trap and must be empty.',
+  'POST /donations': 'Submit a payment for verification. Unknown fields are rejected; status is always Pending Verification; a package price is calculated by the server; a transaction reference can be used once. `website` is a spam trap and must be empty. Multipart: `screenshot` (required proof) and an optional `photo` (image) that is kept only when `isAnonymous` is false.',
   'POST /donations/lookup': 'Donor status check by reference and email. Returns a short-lived receipt link once verified.',
   'GET /donations/mine': 'Donations matching the signed-in account’s verified email.',
   'GET /donations/manage': 'List with `status`, `campaign`, `paymentMethod`, `source`, `min`, `max`; `meta.totals` summarises by status.',
@@ -119,6 +119,7 @@ export const NOTES = {
   'POST /donations/manage/:id/reject': 'Reject with a reason the donor receives.',
   'POST /donations/manage/:id/reverse': 'Undo a verification: cancels the receipt and recalculates totals.',
   'POST /donations/manage/:id/notes': 'Add an internal note.',
+  'DELETE /donations/manage/:id/photo': 'Remove the donor\'s public photo without rejecting the donation.',
 
   'GET /receipts/verify/:number': 'Public authenticity check with a masked donor name.',
   'GET /receipts/:id/download': 'PDF. Allowed for staff with `receipts.view`, the verified-email owner, or a signed `token`.',
