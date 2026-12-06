@@ -17,7 +17,7 @@ export const NEWS_STATUS = ['Draft', 'Published', 'Archived'];
 export const PROJECT_REPORT_CATEGORY = 'Project Reports';
 export const SECTION_TYPES = [
   'hero', 'intro', 'about', 'stats', 'campaigns', 'steps', 'impact', 'occasions', 'stories', 'events',
-  'news', 'gallery', 'volunteer', 'testimonials', 'reels', 'transparency', 'cta', 'social', 'newsletter', 'contact', 'custom',
+  'news', 'gallery', 'volunteer', 'testimonials', 'reels', 'donors', 'transparency', 'cta', 'social', 'newsletter', 'contact', 'custom',
 ];
 export const SKILLS = [
   'Teaching', 'Content Writing', 'Graphic Designing', 'Social Media Management', 'Fundraising',

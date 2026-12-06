@@ -15,4 +15,4 @@ export const STAFF_TYPES = ['Employee', 'Contractor', 'Trustee', 'Consultant', '
 export const STAFF_STATUS = ['Active', 'On Leave', 'Exited'];
 export const ADMIN_RECORD_TYPES = ['Policy', 'Agreement', 'Compliance', 'Meeting Minutes', 'Correspondence', 'Asset', 'Other'];
 export const SKILLS = ['Teaching', 'Content Writing', 'Graphic Designing', 'Social Media Management', 'Fundraising', 'Event Management', 'Photography', 'Video Editing', 'Technical Development', 'Community Work'];
-export const SECTION_TYPES = ['hero', 'intro', 'about', 'stats', 'campaigns', 'steps', 'impact', 'occasions', 'stories', 'events', 'news', 'gallery', 'volunteer', 'testimonials', 'reels', 'transparency', 'cta', 'social', 'newsletter', 'contact', 'custom'];
+export const SECTION_TYPES = ['hero', 'intro', 'about', 'stats', 'campaigns', 'steps', 'impact', 'occasions', 'stories', 'events', 'news', 'gallery', 'volunteer', 'testimonials', 'reels', 'donors', 'transparency', 'cta', 'social', 'newsletter', 'contact', 'custom'];

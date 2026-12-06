@@ -14,7 +14,7 @@ export const transactionKey = (reference) => reference.replace(/[^A-Za-z0-9]/g, 
 const newReference = () => `DON-${new Date().getFullYear()}-${randomToken(9).replace(/[^A-Za-z0-9]/g, '').toUpperCase().padEnd(8, '7').slice(0, 8)}`;
 const duplicate = () => conflict('This transaction reference has already been submitted. Check the status of that donation, or contact us.');
 
-export async function createDonation(input, { file, user, source = 'online' } = {}) {
+export async function createDonation(input, { file, photo, user, source = 'online' } = {}) {
   const org = await getOrganization();
   const offline = source === 'offline';
   if (!offline) {
@@ -49,7 +49,11 @@ export async function createDonation(input, { file, user, source = 'online' } = 
   if (key.length < 6) throw badRequest('Enter the full transaction reference', [{ field: 'transactionReference', message: 'At least 6 letters or digits' }]);
   if (await Donation.exists({ transactionKey: key })) throw duplicate();
 
-  const donation = await withUploads([{ file, purpose: 'donation-proof', uploadedBy: user?._id }], async ([proof]) => {
+  // A donor who keeps their name private gets no public photo, even if one was sent.
+  const donation = await withUploads([
+    { file, purpose: 'donation-proof', uploadedBy: user?._id },
+    { file: input.isAnonymous ? null : photo, purpose: 'donor-photo', uploadedBy: user?._id },
+  ], async ([proof, face]) => {
     const { pan, packageId: _p, quantity: _q, occasionType, honoree, occasionDate, ...fields } = input;
     try {
       return await Donation.create({
@@ -63,6 +67,7 @@ export async function createDonation(input, { file, user, source = 'online' } = 
         panMasked: pan ? `XXXXXX${pan.slice(-4)}` : '',
         specialOccasion: { type: occasionType ?? '', honoree, date: occasionDate || undefined },
         paymentScreenshot: proof?._id,
+        donorPhoto: face?._id,
         source,
         consentAt: offline ? undefined : new Date(),
         createdBy: offline ? user._id : undefined,
