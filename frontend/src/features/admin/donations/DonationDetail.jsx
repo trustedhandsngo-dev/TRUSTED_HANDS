@@ -12,7 +12,7 @@ import { SampleBadge, StatusBadge } from '@/components/common/StatusBadge';
 import { useApi } from '@/hooks/useApi';
 import { useAuth } from '@/hooks/useAuth';
 import { fetchNotifications } from '@/store/slices/notificationSlice';
-import { downloadFile } from '@/services/files';
+import { downloadFile, fileUrl } from '@/services/files';
 import { get, readError, request } from '@/services/api';
 import { date, dateTime, money } from '@/utils/format';
 
@@ -101,6 +101,21 @@ function Content({ data, reload }) {
           ]} />
           <h3 className="mt-5 mb-2 text-base">Proof of payment</h3>
           <SecureFile media={d.paymentScreenshot} label="payment proof" startOpen />
+          {d.donorPhoto && (
+            <>
+              <h3 className="mt-5 mb-2 text-base">Photo for the supporters wall</h3>
+              <div className="flex flex-wrap items-center gap-4">
+                <img src={fileUrl(d.donorPhoto.url)} alt="Photo supplied by the donor" className="size-28 rounded-full object-cover ring-1 ring-line" />
+                <div className="min-w-0 flex-1">
+                  <p className="hint">Shown publicly only after you verify, and only if the donor did not choose privacy. Remove it if it is unsuitable.</p>
+                  {can('donations.manage', 'donations.verify') && (
+                    <Button variant="secondary" size="sm" className="mt-2 text-danger"
+                      onClick={async () => { try { toast.success((await request({ method: 'delete', url: `/donations/manage/${d._id}/photo` })).message); reload(); } catch (error) { toast.error(readError(error).message); } }}>Remove photo</Button>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
           {pending && <p className="hint mt-2">A screenshot is not evidence that money arrived. Confirm the transfer in your statement.</p>}
           <div className="mt-5 flex flex-wrap gap-2">
             {pending && can('donations.verify') && <>

@@ -7,7 +7,8 @@ import { getOrganization, getSetting } from '../services/settings.js';
 import { audit } from '../services/audit.js';
 import { staff, optionalAuth, identify, authenticate } from '../middleware/auth.js';
 import { validate, parse } from '../middleware/validate.js';
-import { singleFile } from '../middleware/upload.js';
+import { singleFile, namedFiles } from '../middleware/upload.js';
+import { deleteMedia } from '../services/media.js';
 import { limiter, rejectUnsafeInput } from '../middleware/security.js';
 import { DONATION_STATUS, PAYMENT_METHODS, OCCASIONS } from '../config/constants.js';
 import { hasPermission } from '../config/permissions.js';
@@ -55,9 +56,9 @@ donationRoutes.get('/payment-details', async (_req, res) => {
   });
 });
 
-donationRoutes.post('/', limiter({ windowMinutes: 60, limit: 20 }), optionalAuth, singleFile('screenshot'), rejectUnsafeInput, async (req, res) => {
+donationRoutes.post('/', limiter({ windowMinutes: 60, limit: 20 }), optionalAuth, namedFiles('screenshot', 'photo'), rejectUnsafeInput, async (req, res) => {
   const { consent: _c, website: _w, ...input } = parse(publicSchema, req.body);
-  const donation = await service.createDonation(input, { file: req.file, user: req.user });
+  const donation = await service.createDonation(input, { file: req.files?.screenshot?.[0], photo: req.files?.photo?.[0], user: req.user });
   if (req.user && req.user.email === donation.donorEmail) await Donation.updateOne({ _id: donation._id }, { createdBy: req.user._id });
   return created(res, { reference: donation.donationReferenceId, status: donation.status, amount: donation.amount }, 'Thank you. Your donation is pending verification.');
 });
@@ -134,12 +135,24 @@ manage.post('/offline', ...staff('donations.manage'), singleFile('screenshot'), 
 
 manage.get('/:id', ...staff('donations.view'), validate({ params: idParam }), async (req, res) => {
   const donation = await Donation.findById(req.params.id).populate([
-    'paymentScreenshot', { path: 'campaign', select: 'title slug' }, { path: 'verifiedBy', select: 'name' }, { path: 'rejectedBy', select: 'name' },
+    'paymentScreenshot', 'donorPhoto', { path: 'campaign', select: 'title slug' }, { path: 'verifiedBy', select: 'name' }, { path: 'rejectedBy', select: 'name' },
     { path: 'internalNotes.by', select: 'name' }, { path: 'reversal.by', select: 'name' }, { path: 'createdBy', select: 'name' },
   ]);
   if (!donation) throw notFound('Donation');
   const receipts = await Receipt.find({ donation: donation._id }).sort('-generatedAt').select('-snapshot');
   return ok(res, { donation, receipts });
+});
+
+/** Lets staff take a donor's public photo down without rejecting the donation. */
+manage.delete('/:id/photo', ...staff('donations.manage', 'donations.verify'), validate({ params: idParam }), async (req, res) => {
+  const donation = await Donation.findById(req.params.id);
+  if (!donation) throw notFound('Donation');
+  if (!donation.donorPhoto) throw badRequest('This donation has no photo');
+  const photo = donation.donorPhoto;
+  await Donation.updateOne({ _id: donation._id }, { $unset: { donorPhoto: 1 } });
+  await deleteMedia(photo);
+  await audit(req, 'remove-photo', 'donation', donation._id);
+  return ok(res, {}, 'Photo removed');
 });
 
 manage.get('/:id/pan', ...staff('donations.verify'), validate({ params: idParam }), async (req, res) => {

@@ -230,7 +230,7 @@
 
 import { Router } from 'express';
 import { z } from 'zod';
-import { HomeSection, Campaign, Event, News, Gallery, Donation, Volunteer } from '../models/index.js';
+import { HomeSection, Campaign, Event, News, Gallery, Donation, Volunteer, Media } from '../models/index.js';
 import { manageRouter } from '../controllers/crud.js';
 import { getOrganization, getSetting, saveSetting } from '../services/settings.js';
 import { publicCards } from '../services/campaigns.js';
@@ -400,6 +400,22 @@ const pick = async (section, model, filter, sort, populate, select) => {
   }
   return model.find(filter).sort(sort).limit(section.limit).select(select).populate(populate);
 };
+/** Verified donors who did not ask for privacy, summed per person. Only name, total, date and photo leave the server. */
+async function donorWall(section) {
+  const rows = await Donation.aggregate([
+    { $match: { status: DONATION_STATUS.VERIFIED, isAnonymous: false } },
+    { $sort: { verifiedAt: -1 } },
+    { $group: {
+      _id: { $cond: [{ $eq: [{ $ifNull: ['$donorEmail', ''] }, ''] }, { $toString: '$_id' }, '$donorEmail'] },
+      name: { $first: '$donorName' }, amount: { $sum: '$amount' }, gifts: { $sum: 1 }, lastAt: { $max: '$verifiedAt' }, photo: { $max: '$donorPhoto' },
+    } },
+    { $sort: section.sortBy === 'top' ? { amount: -1, lastAt: -1 } : { lastAt: -1 } },
+    { $limit: section.limit || 12 },
+  ]);
+  const photos = await Media.find({ _id: { $in: rows.map((r) => r.photo).filter(Boolean) }, visibility: 'public' });
+  const byId = new Map(photos.map((p) => [String(p._id), p.toJSON()]));
+  return rows.map((r) => ({ name: r.name, amount: r.amount, gifts: r.gifts, date: r.lastAt, photo: byId.get(String(r.photo)) ?? null }));
+}
 const NEWS_CARD = 'title slug excerpt category publishedAt featuredImage isSample';
 
 async function sectionData(section) {
@@ -426,6 +442,7 @@ async function sectionData(section) {
       const org = await getOrganization();
       return { introduction: org.introduction, mission: org.mission, vision: org.vision };
     }
+    case 'donors': return donorWall(section);
     case 'occasions': return OCCASIONS;
     default: return null;
   }
@@ -452,7 +469,7 @@ homeRoutes.use('/manage', manageRouter({
     buttons: z.array(z.strictObject({ label: text(60), url: link, style: z.enum(['primary', 'secondary']) })).max(4).optional(),
     items: z.array(z.strictObject({ title: text(150), description: optionalText(800), value: optionalText(60), url: link.optional(), image: optionalId })).max(24).optional(),
     reels: z.array(z.strictObject({ title: optionalText(150), video: objectId, cover: optionalId, url: link.or(z.literal('')).optional() })).max(5, 'At most 5 reels').optional(),
-    featured: idList(24).optional(), limit: int(1, 12).optional(), background: z.enum(['paper', 'white', 'tint', 'dark']).optional(),
+    featured: idList(24).optional(), limit: int(1, 12).optional(), sortBy: z.enum(['recent', 'top']).optional(), background: z.enum(['paper', 'white', 'tint', 'dark']).optional(),
     enabled: bool.optional(), displayOrder: int().optional(),
   }),
 }));

@@ -1929,6 +1929,7 @@ import { fileUrl } from '@/services/files';
 import { count } from '@/utils/format';
 import { cx } from '@/utils/cx';
 import { Reels } from './Reels';
+import { Donors } from './Donors';
 
 const backgrounds = { paper: 'bg-paper', white: 'bg-white', tint: 'bg-tint', dark: 'on-dark bg-primary text-on-primary' };
 const grid3 = 'grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3';
@@ -2758,6 +2759,7 @@ export function HomeSection({ section, heroCampaign }) {
     case 'gallery': return <Cards section={section} items={section.data} empty="Photos will appear here once published.">{(items) => <Reveal scale={0.94}><GalleryGrid items={items} /></Reveal>}</Cards>;
     case 'testimonials': return <Testimonials section={section} />;
     case 'reels': return <Reels section={section} />;
+    case 'donors': return <Donors section={section} />;
     case 'transparency': return <Transparency section={section} />;
     case 'social': return <Social section={section} />;
     case 'newsletter': return <Newsletter section={section} />;

@@ -71,6 +71,8 @@ const donationSchema = makeSchema({
   transactionKey: String,
   transactionDate: { type: Date, required: true },
   paymentScreenshot: ref('Media'),
+  // Optional public photo. Shown on the website only for a verified donation whose donor did not choose privacy.
+  donorPhoto: ref('Media'),
   donorMessage: str(1000),
   isAnonymous: { type: Boolean, default: false },
   specialOccasion: { type: { type: String, enum: ['', ...OCCASIONS], default: '' }, honoree: str(120), date: Date },

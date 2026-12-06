@@ -198,6 +198,7 @@ const LIMITS = { image: 5 * MB, video: 50 * MB, raw: 10 * MB };
 export const PURPOSES = {
   content: { types: { ...IMAGES, ...VIDEOS, ...PDF }, visibility: 'public', folder: 'content' },
   document: { types: { ...PDF, ...OFFICE, ...IMAGES }, visibility: 'public', folder: 'library' },
+  'donor-photo': { types: IMAGES, visibility: 'public', folder: 'donor-photos' },
   'private-document': { types: { ...PDF, ...OFFICE, ...IMAGES }, visibility: 'private', folder: 'private-library' },
   'record-document': { types: { ...PDF, ...OFFICE, ...IMAGES }, visibility: 'private', folder: 'records' },
   'donation-proof': { types: { ...IMAGES, ...PDF }, visibility: 'private', folder: 'donation-proofs' },
@@ -305,7 +306,7 @@ const USAGE = [
   ['Library', LibraryDocument, ['file']],
   ['Staff record', StaffRecord, ['documents']],
   ['Administrative record', AdminRecord, ['documents']],
-  ['Donation', Donation, ['paymentScreenshot']],
+  ['Donation', Donation, ['paymentScreenshot', 'donorPhoto']],
   ['Receipt', Receipt, ['pdf']],
   ['Volunteer', Volunteer, ['profileImage', 'resume', 'certificates.file']],
   ['Application', VolunteerApplication, ['profileImage', 'resume']],
