@@ -428,11 +428,26 @@ async function sectionData(section) {
         const order = section.featured.map(String);
         return cards.sort((a, b) => order.indexOf(String(a._id)) - order.indexOf(String(b._id)));
       }
-      const featured = await publicCards({ status: 'Published', featured: true }, { limit: section.limit });
+      // Every campaign marked as featured is shown, so the homepage can present them as a slider.
+      const featured = await publicCards({ status: 'Published', featured: true }, { limit: 20 });
       return featured.length ? featured : publicCards({ status: 'Published' }, { limit: section.limit });
     }
-    case 'events': return (await pick(section, Event, { published: true, status: 'Scheduled', endDate: { $gte: new Date() } }, 'startDate', 'coverImage')).map(eventCard);
-    case 'news': return pick(section, News, { ...published, category: { $ne: 'Success Stories' } }, '-publishedAt', 'featuredImage', NEWS_CARD);
+    case 'events': {
+      const upcoming = { published: true, status: 'Scheduled', endDate: { $gte: new Date() } };
+      if (!section.featured?.length) {
+        const marked = await Event.find({ ...upcoming, featured: true }).sort('startDate').limit(20).populate('coverImage');
+        if (marked.length) return marked.map(eventCard);
+      }
+      return (await pick(section, Event, upcoming, 'startDate', 'coverImage')).map(eventCard);
+    }
+    case 'news': {
+      const articles = { ...published, category: { $ne: 'Success Stories' } };
+      if (!section.featured?.length) {
+        const marked = await News.find({ ...articles, featured: true }).sort('-publishedAt').limit(20).select(NEWS_CARD).populate('featuredImage');
+        if (marked.length) return marked;
+      }
+      return pick(section, News, articles, '-publishedAt', 'featuredImage', NEWS_CARD);
+    }
     case 'stories': return pick(section, News, { ...published, category: 'Success Stories' }, '-publishedAt', 'featuredImage', NEWS_CARD);
     case 'gallery': {
       const albums = await pick(section, Gallery, { published: true }, 'displayOrder -createdAt', ['mediaItems', 'coverImage']);
