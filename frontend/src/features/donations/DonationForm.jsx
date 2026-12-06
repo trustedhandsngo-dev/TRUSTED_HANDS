@@ -20,6 +20,7 @@ import { donationSchema } from './schema';
 import { PaymentDetails } from './PaymentDetails';
 
 const proofRules = { types: [...IMAGE_TYPES, 'application/pdf'], maxBytes: 5 * MB };
+const photoRules = { types: IMAGE_TYPES, maxBytes: 5 * MB };
 
 const Step = ({ number, title, children }) => (
   <fieldset className="border-t border-line pt-6">
@@ -37,6 +38,7 @@ export function DonationForm({ details, campaigns, packages, initial, user }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const proof = useFileInput(proofRules);
+  const photo = useFileInput(photoRules);
   const [failure, setFailure] = useState('');
   const [selection, setSelection] = useState(() => ({ id: initial.packageId, quantity: 1 }));
 
@@ -55,7 +57,7 @@ export function DonationForm({ details, campaigns, packages, initial, user }) {
       paymentMethod: methods[0] ?? '', transactionReference: '', transactionDate: toDateInput(new Date()), consent: false, website: '',
     },
   });
-  const [campaign, amount, method, occasion] = useWatch({ control, name: ['campaign', 'amount', 'paymentMethod', 'occasionType'] });
+  const [campaign, amount, method, occasion, anonymous] = useWatch({ control, name: ['campaign', 'amount', 'paymentMethod', 'occasionType', 'isAnonymous'] });
 
   const available = packages.filter((p) => (p.campaign ? p.campaign._id === campaign : true) && (!p.occasion || p.occasion === occasion));
   const chosen = available.find((p) => p._id === selection.id) ?? null;
@@ -78,8 +80,9 @@ export function DonationForm({ details, campaigns, packages, initial, user }) {
       proof.fail('Attach a screenshot or PDF of your payment');
       return;
     }
+    if (photo.error) return;
     try {
-      const body = toFormData({ ...values, ...(chosen && { packageId: chosen._id, quantity: selection.quantity }) }, { screenshot: proof.file });
+      const body = toFormData({ ...values, ...(chosen && { packageId: chosen._id, quantity: selection.quantity }) }, { screenshot: proof.file, ...(!values.isAnonymous && photo.file && { photo: photo.file }) });
       const response = await api.post('/donations', body, { timeout: 90000 });
       dispatch(submissionRecorded({ ...response.data.data, email: values.donorEmail }));
       navigate(`/donate/confirmation?reference=${encodeURIComponent(response.data.data.reference)}`);
@@ -152,6 +155,13 @@ export function DonationForm({ details, campaigns, packages, initial, user }) {
         <TextAreaField label="Address" className="sm:col-span-2" rows={2} autoComplete="street-address" registration={register('address')} error={errors.address} />
         <TextAreaField label="Message" className="sm:col-span-2" rows={3} maxLength={1000} registration={register('donorMessage')} error={errors.donorMessage} />
         <CheckboxField className="sm:col-span-2" label="Keep my name private in public acknowledgements" registration={register('isAnonymous')} />
+        <p className="hint sm:col-span-2">{anonymous
+          ? 'Your name, amount and photo will not be shown on our website.'
+          : 'If you leave this unticked, your name and the total you have given may be shown on our website after a team member verifies your donation.'}</p>
+        {!anonymous && (
+          <FileField className="sm:col-span-2" label="Your photo" accept=".jpg,.jpeg,.png,.webp" inputKey={photo.key} onSelect={photo.select} error={photo.error}
+            hint="Optional. JPG, PNG or WebP up to 5 MB. If you add one, it appears beside your name on our supporters section once your donation is verified." />
+        )}
       </Step>
 
       <Step number={3} title="Pay directly">

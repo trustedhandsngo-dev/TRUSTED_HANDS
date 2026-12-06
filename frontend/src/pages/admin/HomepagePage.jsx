@@ -122,18 +122,18 @@ import { SECTION_TYPES } from '@/constants';
 const TYPE_LABELS = {
   hero: 'Opening banner', intro: 'Introduction', about: 'About us', stats: 'Impact figures', campaigns: 'Featured campaigns', steps: 'How it works',
   impact: 'What a gift does', occasions: 'Celebrate by giving', stories: 'Success stories', events: 'Upcoming events', news: 'Latest news', gallery: 'Gallery preview',
-  volunteer: 'Volunteer invitation', testimonials: 'Testimonials', reels: 'Short videos (reels)', transparency: 'Transparency', cta: 'Call to action', social: 'Social links', newsletter: 'Newsletter sign-up', contact: 'Contact', custom: 'Custom section',
+  volunteer: 'Volunteer invitation', testimonials: 'Testimonials', reels: 'Short videos (reels)', donors: 'Supporters wall', transparency: 'Transparency', cta: 'Call to action', social: 'Social links', newsletter: 'Newsletter sign-up', contact: 'Contact', custom: 'Custom section',
 };
 const EXPLAIN = {
-  stats: 'Figures come from Settings, under Impact figures.', events: 'Shows upcoming published events, or the ones you pick.', social: 'Links come from the Organization page.',
+  donors: 'Shows verified donors who did not choose privacy, with their name, total given and photo.', stats: 'Figures come from Settings, under Impact figures.', events: 'Shows upcoming published events, or the ones you pick.', social: 'Links come from the Organization page.',
   contact: 'Contact details come from the Organization page.', testimonials: 'Add one point per quote: the name, the quote as the text and a role as the short value. Only use words people have agreed to share.', occasions: 'Lists the occasions donors can choose.', reels: 'Add up to 5 vertical videos. They scroll sideways on the homepage.', hero: 'The panel beside it shows the first featured campaign.',
 };
 const WITH = {
-  eyebrow: ['reels', 'hero', 'intro', 'about', 'volunteer', 'cta', 'custom', 'campaigns', 'events', 'news', 'stories', 'gallery', 'stats', 'steps', 'transparency', 'impact', 'occasions', 'testimonials', 'social', 'newsletter', 'contact'],
+  eyebrow: ['donors', 'reels', 'hero', 'intro', 'about', 'volunteer', 'cta', 'custom', 'campaigns', 'events', 'news', 'stories', 'gallery', 'stats', 'steps', 'transparency', 'impact', 'occasions', 'testimonials', 'social', 'newsletter', 'contact'],
   image: ['hero', 'intro', 'about', 'impact', 'occasions', 'volunteer', 'cta', 'custom'],
   video: ['hero', 'volunteer', 'cta', 'custom'],
   items: ['steps', 'impact', 'transparency', 'testimonials', 'volunteer', 'cta', 'custom'],
-  limit: ['campaigns', 'events', 'news', 'stories'],
+  limit: ['campaigns', 'events', 'news', 'stories', 'donors'],
 };
 const only = (list) => (values) => list.includes(values.type);
 
@@ -156,6 +156,7 @@ function useSectionFields() {
     { name: 'video', label: 'Video', type: 'media', kind: 'video', show: only(WITH.video), hint: 'Replaces the image when set.' },
     ...pickers.map(([type, label, source]) => ({ name: 'featured', label, type: 'multirelation', source, show: only([type]), hint: 'Leave empty to show the latest automatically. Only published records appear.' })),
     { name: 'limit', label: 'How many to show', type: 'number', min: 1, max: 12, step: 1, default: 3, show: only(WITH.limit) },
+    { name: 'sortBy', label: 'Order of supporters', type: 'select', omitEmpty: true, default: 'recent', show: only(['donors']), options: [{ value: 'recent', label: 'Most recent first' }, { value: 'top', label: 'Largest total first (top contributors)' }] },
     { name: 'items', label: 'Points', type: 'repeater', itemLabel: 'point', titleKey: 'title', max: 24, show: only(WITH.items), fields: [
       { name: 'title', label: 'Title', required: true, maxLength: 150, span: 2 },
       { name: 'description', label: 'Text', type: 'textarea', rows: 2, maxLength: 800 },
