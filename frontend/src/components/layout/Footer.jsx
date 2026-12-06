@@ -293,7 +293,7 @@
 // }
 
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
@@ -357,7 +357,6 @@ const socialIcons = {
 /* ---------- Motion helpers (white tints and theme tokens only) ---------- */
 
 const ease = [0.22, 1, 0.36, 1];
-//const inView = { once: true, amount: 0.12 };
 
 const reveal = (reduced, { x = 0, y = 24 } = {}) => ({
   hidden: reduced ? {} : { opacity: 0, x, y },
@@ -383,13 +382,12 @@ function useMotionSet() {
  * ROOT-CAUSE FIX
  * --------------
  * Data-driven lists (contact details, campaigns, managed links) mount AFTER the
- * parent's "whileInView" animation may already have finished. Items mounted
- * late never received the "show" signal and stayed at opacity 0.
+ * parent's animation may already have finished. Items mounted late never
+ * received the "show" signal and stayed at opacity 0.
  *
  * AnimatedList is self-contained: it starts hidden and animates itself to
  * "show" on mount (no dependency on the parent or on scroll position).
  * `listKey` remounts it whenever the data changes so new items always animate in.
- * Animation can never leave links invisible.
  */
 function AnimatedList({ children, className, listKey }) {
   const { list } = useMotionSet();
@@ -408,9 +406,11 @@ function AnimatedList({ children, className, listKey }) {
 
 /* Keeps the last non-empty value so a refetch that briefly returns empty data never wipes the UI. */
 function useLastNonEmpty(value, isEmpty) {
-  const ref = useRef(value);
-  if (!isEmpty(value)) ref.current = value;
-  return isEmpty(value) ? ref.current : value;
+  const [last, setLast] = useState(value);
+  useEffect(() => {
+    if (!isEmpty(value)) setLast(value);
+  }, [value, isEmpty]);
+  return isEmpty(value) ? last : value;
 }
 
 /* ---------- Social links ---------- */
