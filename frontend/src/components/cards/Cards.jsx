@@ -6,6 +6,7 @@ import { SampleBadge, StatusBadge } from '@/components/common/StatusBadge';
 import { Button, ButtonLink } from '@/components/common/Button';
 import { date, dateRange, fileSize, initials, plural } from '@/utils/format';
 import { safeLink } from '@/utils/safeUrl';
+import { socialIcons, socialLabels } from '@/components/common/SocialIcons';
 
 const stretched = 'rounded-sm underline-offset-4 hover:underline';
 
@@ -90,20 +91,34 @@ export function NewsCard({ article, heading: Heading = 'h3', layout = 'stack' })
 
 export function TeamCard({ member, heading: Heading = 'h3' }) {
   const links = member.socialLinks ?? {};
+  const networks = Object.keys(socialLabels).filter((key) => safeLink(links[key]));
+  const iconLink = 'grid size-9 place-items-center rounded-brand text-primary hover:bg-tint';
   return (
-    <article className="min-w-0">
-      {member.photograph
-        ? <MediaImage media={member.photograph} alt={member.name} ratio="aspect-[4/5]" sizes="(max-width: 640px) 50vw, 260px" />
-        : <span className="grid aspect-[4/5] place-items-center rounded-brand bg-tint font-display text-4xl text-primary" aria-hidden="true">{initials(member.name)}</span>}
-      <Heading className="mt-3 text-base">{member.name}</Heading>
-      <p className="text-sm font-semibold text-secondary">{member.designation}</p>
-      {member.department && <p className="text-[0.8125rem] text-muted">{member.department}</p>}
-      {member.biography && <p className="mt-2 text-sm text-muted">{member.biography}</p>}
-      <p className="mt-1 flex gap-1">
-        {safeLink(links.linkedin) && <a className="grid size-9 place-items-center rounded-brand text-primary hover:bg-tint" href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}><ExternalLink className="size-4" aria-hidden="true" /></a>}
-        {safeLink(links.x) && <a className="grid size-9 place-items-center rounded-brand text-primary hover:bg-tint" href={links.x} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on X`}><span className="text-sm font-bold" aria-hidden="true">X</span></a>}
-        {links.email && <a className="grid size-9 place-items-center rounded-brand text-primary hover:bg-tint" href={`mailto:${links.email}`} aria-label={`Email ${member.name}`}><Mail className="size-4" aria-hidden="true" /></a>}
-      </p>
+    <article className="flex h-full min-w-0 gap-4 rounded-2xl bg-white p-4 text-ink ring-1 ring-line sm:gap-5 sm:p-5">
+      <div className="w-28 shrink-0 sm:w-36">
+        {member.photograph
+          ? <MediaImage media={member.photograph} alt={member.name} ratio="aspect-[4/5]" sizes="(max-width: 640px) 112px, 144px" />
+          : <span className="grid aspect-[4/5] place-items-center rounded-brand bg-tint font-display text-4xl text-primary" aria-hidden="true">{initials(member.name)}</span>}
+      </div>
+      <div className="min-w-0 flex-1">
+        <Heading className="text-base">{member.name}</Heading>
+        <p className="text-sm font-semibold text-secondary">{member.designation}</p>
+        {member.department && <p className="text-[0.8125rem] text-muted">{member.department}</p>}
+        {member.biography && <p className="mt-2 whitespace-pre-line text-sm text-muted">{member.biography}</p>}
+        {(networks.length > 0 || links.email) && (
+          <p className="mt-2 -ml-2 flex flex-wrap gap-1">
+            {networks.map((key) => {
+              const Icon = socialIcons[key];
+              return (
+                <a key={key} className={iconLink} href={links[key]} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on ${socialLabels[key]}`}>
+                  <Icon className="size-5" />
+                </a>
+              );
+            })}
+            {links.email && <a className={iconLink} href={`mailto:${links.email}`} aria-label={`Email ${member.name}`}><Mail className="size-5" aria-hidden="true" /></a>}
+          </p>
+        )}
+      </div>
     </article>
   );
 }

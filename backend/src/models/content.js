@@ -467,7 +467,7 @@ export const TeamMember = model('TeamMember', makeSchema({
   department: str(100),
   photograph: ref('Media'),
   biography: str(3000),
-  socialLinks: { linkedin: str(300), x: str(300), email: str(160) },
+  socialLinks: { linkedin: str(300), x: str(300), facebook: str(300), instagram: str(300), youtube: str(300), whatsapp: str(300), email: str(160) },
   displayOrder: { type: Number, default: 0 },
   active: { type: Boolean, default: true, index: true },
   joinedOn: Date,
