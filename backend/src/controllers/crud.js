@@ -96,6 +96,8 @@ export function manageRouter({
     if (model.schema.path('updatedBy')) data.updatedBy = req.user._id;
     if (prepare) data = (await prepare(data, { req, existing: doc })) ?? data;
     if (check) await check(req, data, doc);
+    // Editing a demonstration record means the owner is making it their own, so its "sample" label goes.
+    if (doc.isSample && model.schema.path('isSample')) data.isSample = false;
     const previous = doc.toObject();
     const before = Object.fromEntries(Object.keys(data).map((k) => [k, previous[k]]));
     doc.set(data);
