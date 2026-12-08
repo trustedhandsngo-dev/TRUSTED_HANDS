@@ -8,10 +8,10 @@ const backgrounds = { paper: 'bg-paper', white: 'bg-white', tint: 'bg-tint', dar
 
 function Avatar({ donor }) {
   if (donor.photo?.url) {
-    return <img src={imageUrl(donor.photo, 320)} alt="" loading="lazy" decoding="async" className="size-20 rounded-full object-cover ring-2 ring-tint" />;
+    return <img src={imageUrl(donor.photo, 320)} alt="" loading="lazy" decoding="async" className="size-14 rounded-full object-cover ring-2 ring-tint" />;
   }
   return (
-    <span aria-hidden="true" className="grid size-20 place-items-center rounded-full bg-tint font-display text-2xl font-bold text-primary">
+    <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-tint font-display text-lg font-bold text-primary">
       {initials(donor.name) || '♥'}
     </span>
   );
@@ -27,13 +27,13 @@ export function Donors({ section }) {
       <div className="container-page">
         {section.title && <SectionHeading id={id} title={section.title} eyebrow={section.eyebrow} description={section.description} />}
         {donors.length ? (
-          <ul className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
             {donors.map((donor, i) => (
-              <li key={`${donor.name}-${i}`} className="flex flex-col items-center rounded-2xl bg-white p-5 text-center text-ink shadow-lift ring-1 ring-black/5">
+              <li key={`${donor.name}-${i}`} className="flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl bg-white p-3 text-center text-ink shadow-lift ring-1 ring-black/5">
                 <Avatar donor={donor} />
-                <p className="mt-3 w-full break-words font-semibold">{donor.name}</p>
-                <p className="font-display text-xl font-bold text-primary">{money(donor.amount)}</p>
-                {donor.gifts > 1 && <p className="text-xs text-muted">{plural(donor.gifts, 'gift')}</p>}
+                <p className="mt-2 line-clamp-2 w-full break-words text-sm font-semibold leading-tight">{donor.name}</p>
+                <p className="font-display text-base font-bold text-primary">{money(donor.amount)}</p>
+                {donor.gifts > 1 && <p className="text-[0.6875rem] leading-tight text-muted">{plural(donor.gifts, 'gift')}</p>}
               </li>
             ))}
           </ul>
