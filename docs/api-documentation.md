@@ -507,8 +507,8 @@ Documents are stored privately and released through a permission-checked route.
 **Request bodies** (`*` = required; fields not listed are rejected)
 
 - `PUT /team/manage/order`: `ids`\* list of text
-- `POST /team/manage`: `name`\* text (min 2, max 120); `designation`\* text (max 120); `group` `Leadership`, `Team`; `department` text (max 100); `photograph` string; `biography` text (max 3000); `socialLinks` object { linkedin, x, email }; `displayOrder` whole number; `active` boolean; `joinedOn` value; `privateNotes` text (max 3000)
-- `PATCH /team/manage/:id`: `name` text (min 2, max 120); `designation` text (max 120); `group` `Leadership`, `Team`; `department` text (max 100); `photograph` string; `biography` text (max 3000); `socialLinks` object { linkedin, x, email }; `displayOrder` whole number; `active` boolean; `joinedOn` value; `privateNotes` text (max 3000)
+- `POST /team/manage`: `name`\* text (min 2, max 120); `designation`\* text (max 120); `group` `Leadership`, `Team`; `department` text (max 100); `photograph` string; `biography` text (max 3000); `socialLinks` object { linkedin, x, facebook, instagram, youtube, whatsapp, email }; `displayOrder` whole number; `active` boolean; `joinedOn` value; `privateNotes` text (max 3000)
+- `PATCH /team/manage/:id`: `name` text (min 2, max 120); `designation` text (max 120); `group` `Leadership`, `Team`; `department` text (max 100); `photograph` string; `biography` text (max 3000); `socialLinks` object { linkedin, x, facebook, instagram, youtube, whatsapp, email }; `displayOrder` whole number; `active` boolean; `joinedOn` value; `privateNotes` text (max 3000)
 
 ## Legal pages and FAQ
 
