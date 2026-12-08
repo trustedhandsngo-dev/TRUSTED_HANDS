@@ -161,7 +161,7 @@ teamRoutes.use('/manage', manageRouter({
   defaultSort: 'displayOrder name', sortable: ['name', 'displayOrder', 'joinedOn'], orderable: true, populate: 'photograph', media: { image: ['photograph'] },
   schema: z.strictObject({
     name: text(120, 2), designation: text(120), group: z.enum(['Leadership', 'Team']).optional(), department: optionalText(100), photograph: optionalId, biography: optionalText(3000),
-    socialLinks: z.strictObject({ linkedin: link.optional(), x: link.optional(), email: z.union([z.literal(''), email]).optional() }).optional(),
+    socialLinks: z.strictObject({ linkedin: link.optional(), x: link.optional(), facebook: link.optional(), instagram: link.optional(), youtube: link.optional(), whatsapp: link.optional(), email: z.union([z.literal(''), email]).optional() }).optional(),
     displayOrder: int().optional(), active: bool.optional(), joinedOn: optionalDate, privateNotes: optionalText(3000),
   }),
 }));

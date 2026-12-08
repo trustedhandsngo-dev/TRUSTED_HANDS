@@ -366,7 +366,7 @@ export default function AboutPage() {
         )}
         {groups.map(([group, members]) => (
           <Block key={group} id={group.toLowerCase()} title={group === 'Team' ? 'Our team' : 'Leadership'}>
-            <Stagger className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4" gap={0.08}>
+            <Stagger className="grid grid-cols-1 gap-4" gap={0.08}>
               {members.map((m) => <Item key={m._id}><TeamCard member={m} /></Item>)}
             </Stagger>
           </Block>

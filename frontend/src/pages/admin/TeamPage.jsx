@@ -13,6 +13,10 @@ const fields = [
   { name: 'socialLinks', label: 'Public links', type: 'group', fields: [
     { name: 'linkedin', label: 'LinkedIn address', type: 'url' },
     { name: 'x', label: 'X address', type: 'url' },
+    { name: 'facebook', label: 'Facebook address', type: 'url' },
+    { name: 'instagram', label: 'Instagram address', type: 'url' },
+    { name: 'youtube', label: 'YouTube address', type: 'url' },
+    { name: 'whatsapp', label: 'WhatsApp address', type: 'url', hint: 'For example https://wa.me/919876543210' },
     { name: 'email', label: 'Public email', type: 'email' },
   ] },
   { name: 'joinedOn', label: 'Joined on', type: 'date' },
