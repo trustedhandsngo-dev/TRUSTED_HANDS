@@ -20,9 +20,9 @@ export function MediaUploader({ kind = 'image', multiple = true, onUploaded, cat
   const upload = async (list) => {
     const files = [...list].slice(0, multiple ? 12 : 1);
     if (!files.length || busy) return;
-    const bad = files.find((f) => !config.types.includes(f.type) || f.size > limitFor(f.type));
+    const bad = files.find((f) => !config.types.includes(f.type) || f.size > limitFor(f.type, purposeFor(kind, f)));
     if (bad) {
-      setError(!config.types.includes(bad.type) ? `${bad.name}: that file type is not accepted` : `${bad.name} is larger than ${fileSize(limitFor(bad.type))}`);
+      setError(!config.types.includes(bad.type) ? `${bad.name}: that file type is not accepted` : `${bad.name} is larger than ${fileSize(limitFor(bad.type, purposeFor(kind, bad)))}`);
       return;
     }
     setBusy(true);
