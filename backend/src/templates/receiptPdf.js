@@ -11,7 +11,7 @@ const FONTS = {
 };
 const HAS_DEVANAGARI = /[ऀ-ॿ]/;
 
-export function renderReceiptPdf(receipt, { logo, signature, cancelled = false } = {}) {
+export function renderReceiptPdf(receipt, { logo, signature, seal, cancelled = false } = {}) {
   const s = receipt.snapshot;
   const org = s.organisation;
   const colour = /^#[0-9a-f]{6}$/i.test(org.colour) ? org.colour : '#174D3C';
@@ -77,6 +77,8 @@ export function renderReceiptPdf(receipt, { logo, signature, cancelled = false }
     }
 
     y = Math.min(Math.max(y + 24, 640), 665);
+    // The seal sits to the left of the signature and slightly overlaps it, like a real stamp.
+    if (seal) doc.image(seal, 292, y - 22, { fit: [86, 86] });
     if (signature) doc.image(signature, 385, y, { fit: [160, 44], align: 'right' });
     write(org.signatoryName || 'Authorised signatory', 300, y + 50, { size: 10, bold: true, width: 245, align: 'right' });
     if (org.signatoryTitle) write(org.signatoryTitle, 300, doc.y, { size: 9, color: '#6B7770', width: 245, align: 'right' });

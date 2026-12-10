@@ -32,6 +32,7 @@ export default function ReceiptVerifyPage() {
                   {[['Issued by', data.organisation], ['Donor', data.donorName], ['Amount', money(data.amount)], ['Donated on', date(data.donatedOn)], ['Issued on', date(data.issuedOn)]]
                     .map(([term, v]) => <div key={term} className="flex justify-between gap-4 py-2.5"><dt className="text-muted">{term}</dt><dd className="text-right font-semibold">{v}</dd></div>)}
                 </dl>
+                {data.valid && <img src="/brand/seal.png" alt="Official seal of Trusted Hands, Agartala, Tripura" width="96" height="96" className="mt-4 ml-auto size-24 object-contain" />}
                 {!data.valid && <Notice tone="danger" className="mt-3">This receipt is no longer valid. Do not rely on it.</Notice>}
               </div>
             )}
