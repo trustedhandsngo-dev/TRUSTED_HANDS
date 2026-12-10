@@ -325,7 +325,7 @@ export default function AboutPage() {
       <PageContainer>
         {(org.introduction || org.description) && (
           <Reveal y={40}>
-            <p className="mb-10 max-w-3xl font-display text-xl leading-relaxed sm:text-2xl">{org.introduction || org.description}</p>
+            <p className="mb-10 max-w-[68ch] text-[1.0625rem] leading-[1.75] whitespace-pre-line">{org.introduction || org.description}</p>
           </Reveal>
         )}
         {org.history && <Block id="history" title="Our history"><Prose>{org.history}</Prose></Block>}
@@ -348,7 +348,7 @@ export default function AboutPage() {
         {org.approach && <Block id="approach" title="How we work"><Prose>{org.approach}</Prose></Block>}
         {has(org.areasOfWork) && <Block id="areas" title="Areas of work"><Terms items={org.areasOfWork} /></Block>}
         {founder && (
-          <Block id="founder" title="From the founder">
+          <Block id="founder" title="From the chairman">
             <div className="grid gap-6 sm:grid-cols-[12rem_1fr]">
               {founder.photo && (
                 <MediaReveal className="max-w-48 self-start">

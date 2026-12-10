@@ -2529,9 +2529,9 @@ function Steps({ section }) {
             <motion.span
               className="grid size-10 shrink-0 place-items-center rounded-full bg-primary font-display font-bold text-on-primary lg:mb-3"
               aria-hidden="true"
-              initial={{ scale: 0, rotate: -90 }}
-              whileInView={{ scale: 1, rotate: 0 }}
-              viewport={viewport}
+              // Animates on mount instead of on scroll: the scroll trigger left the numbers stuck at zero size on phones.
+              initial={{ scale: 0.4, opacity: 0, rotate: -90 }}
+              animate={{ scale: 1, opacity: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.25 + index * 0.12 }}
               whileHover={{ rotate: 360, scale: 1.12 }}
             >

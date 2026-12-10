@@ -23,7 +23,7 @@ function Replace({ media, onChanged }) {
   const types = KINDS.any.types.filter((t) => (media.resourceType === 'raw' ? t.startsWith('application/') : t.startsWith(`${media.resourceType}/`)));
   const replace = async (file) => {
     if (!file) return;
-    if (!types.includes(file.type) || file.size > limitFor(file.type)) { setError(`Choose a ${media.resourceType === 'raw' ? 'document' : media.resourceType} up to ${fileSize(limitFor(types[0]))}`); setKey((k) => k + 1); return; }
+    if (!types.includes(file.type) || file.size > limitFor(file.type, media.purpose)) { setError(`Choose a ${media.resourceType === 'raw' ? 'document' : media.resourceType} up to ${fileSize(limitFor(types[0], media.purpose))}`); setKey((k) => k + 1); return; }
     setBusy(true);
     setError('');
     try {

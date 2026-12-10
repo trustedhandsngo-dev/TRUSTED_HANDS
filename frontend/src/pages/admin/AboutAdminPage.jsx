@@ -18,7 +18,7 @@ const fields = [
   { name: 'objectives', label: 'Objectives', type: 'lines', rows: 6 },
   { name: 'approach', label: 'Our approach', type: 'textarea', rows: 6, maxLength: 5000, hint: CONTENT_HINT },
   titled('areasOfWork', 'Areas of work', 'area', 40),
-  { name: 'founder', label: 'Founder or lead message', type: 'group', fields: [
+  { name: 'founder', label: 'Chairman or lead message', type: 'group', fields: [
     { name: 'name', label: 'Name', maxLength: 120 },
     { name: 'designation', label: 'Designation', maxLength: 120 },
     { name: 'photo', label: 'Photograph', type: 'media', kind: 'image' },
