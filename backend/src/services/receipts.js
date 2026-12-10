@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { Receipt, Counter, Media } from '../models/index.js';
 import { renderReceiptPdf } from '../templates/receiptPdf.js';
@@ -76,12 +77,20 @@ async function imageFor(id) {
   }
 }
 
+const asset = (name) => readFile(new URL(`../../assets/${name}`, import.meta.url)).catch(() => null);
+
 export async function buildPdf(receipt) {
-  const org = receipt.snapshot.organisation;
-  let { logo } = org;
+  const snap = receipt.snapshot.organisation;
+  const current = await getOrganization();
+  let { logo } = snap;
   // If the original logo was removed since issue, the current one keeps the receipt branded.
-  if (!logo || !(await Media.exists({ _id: logo }))) logo = (await getOrganization()).logo;
-  return renderReceiptPdf(receipt, { logo: await imageFor(logo), signature: await imageFor(org.signature), cancelled: !receipt.active });
+  if (!logo || !(await Media.exists({ _id: logo }))) logo = current.logo;
+  // Contact details are always the ones on the website now, so a changed phone or address shows on every PDF.
+  const contact = Object.fromEntries(['address', 'phone', 'email'].map((k) => [k, current[k] || snap[k]]));
+  const view = { ...receipt.toObject?.() ?? receipt, snapshot: { ...(receipt.snapshot.toObject?.() ?? receipt.snapshot), organisation: { ...(snap.toObject?.() ?? snap), ...contact } } };
+  // A signature uploaded in the admin panel wins; otherwise the bundled one is used.
+  const signature = (await imageFor(snap.signature)) ?? (await asset('signature.png'));
+  return renderReceiptPdf(view, { logo: await imageFor(logo), signature, seal: await asset('seal.png'), cancelled: !receipt.active });
 }
 
 /** Returns the stored PDF, creating (or recreating) it when it is missing. */
