@@ -13,12 +13,20 @@ afterAll(stopDatabase);
 
 describe('request hardening', () => {
   it('sets protective headers and hides the framework', async () => {
-    const res = await api().get(v1('/organization')).expect(200);
+    // A private endpoint, because public pages are deliberately cacheable (see the next test).
+    const res = await api().get(v1('/users')).expect(401);
     expect(res.headers['content-security-policy']).toContain("default-src 'self'");
     expect(res.headers['x-content-type-options']).toBe('nosniff');
     expect(res.headers['referrer-policy']).toBeTruthy();
     expect(res.headers['cache-control']).toBe('no-store');
     expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
+  it('lets public pages be cached briefly but never private data', async () => {
+    const pub = await api().get(v1('/organization')).expect(200);
+    expect(pub.headers['cache-control']).toContain('s-maxage=60');
+    const signedIn = await api().get(v1('/organization')).set('Authorization', 'Bearer not-a-real-token').expect(200);
+    expect(signedIn.headers['cache-control']).toBe('no-store');
   });
 
   it('allows only configured origins', async () => {

@@ -39,6 +39,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  html:has([aria-label='Loading page']), html:has([aria-label='Loading page']) * { cursor: progress !important; }
   body { @apply bg-paper font-sans text-ink antialiased; overflow-wrap: break-word; }
   h1, h2, h3, h4 { @apply font-display font-bold; text-wrap: balance; letter-spacing: -0.015em; }
   h1 { font-size: clamp(2rem, 1.35rem + 2.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.028em; }
