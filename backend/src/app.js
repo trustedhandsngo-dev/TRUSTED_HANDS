@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import { publicCache } from './middleware/publicCache.js';
 import compression from 'compression';
 import morgan from 'morgan';
 import mongoose from 'mongoose';
@@ -64,6 +65,7 @@ export function createApp() {
   app.use(cookieParser());
   app.use(rejectUnsafeInput);
   app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  app.use('/api/v1', publicCache);
 
   for (const [path, router] of Object.entries(API_ROUTES)) app.use(`/api/v1/${path}`, router);
   app.get('/sitemap.xml', sitemap);

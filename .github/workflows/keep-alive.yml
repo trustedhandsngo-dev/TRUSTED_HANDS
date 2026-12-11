@@ -1,0 +1,20 @@
+name: Keep backend awake
+
+# Free Render services go to sleep after about 15 minutes without traffic and take up to a minute to wake.
+# A light ping every 10 minutes keeps the first visitor from waiting. GitHub may delay scheduled runs by a few minutes.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call the health endpoint
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL || 'https://trusted-hands.onrender.com' }}
+        run: curl --fail --silent --show-error --max-time 90 --retry 2 --retry-delay 10 "$BACKEND_URL/health/live"
