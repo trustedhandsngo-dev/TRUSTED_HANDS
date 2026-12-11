@@ -25,6 +25,7 @@
         { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob: https://www.google.com https://google.com https://maps.google.com; object-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" }
       ]
     },
+    { "source": "/api/v1/(.*)", "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }] },
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }
