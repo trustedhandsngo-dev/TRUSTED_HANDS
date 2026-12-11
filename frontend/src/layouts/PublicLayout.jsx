@@ -11,7 +11,8 @@ export function SkipLink() {
 
 export function RouteProgress() {
   const busy = useNavigation().state === 'loading';
-  return busy ? <div role="status" aria-label="Loading page" className="fixed inset-x-0 top-0 z-50 h-1 animate-pulse bg-accent" /> : null;
+  // A visible bar and a busy cursor show at once, so a click on a page that is still downloading never looks ignored.
+  return busy ? <div role="status" aria-label="Loading page" className="fixed inset-x-0 top-0 z-50 h-1.5 animate-pulse bg-accent shadow-[0_0_8px_var(--brand-accent)]" /> : null;
 }
 
 export default function PublicLayout() {

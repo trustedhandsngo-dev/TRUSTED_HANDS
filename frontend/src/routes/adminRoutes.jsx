@@ -3,7 +3,10 @@ import { ProtectedRoute } from './ProtectedRoute';
 import { RoleRoute } from './RoleRoute';
 import { RouteError } from './RouteError';
 import { ADMIN_ITEMS } from './adminNav';
-import { page } from './page';
+import { page as basePage } from './page';
+
+/** Admin pages are preloaded only for signed-in staff. */
+const page = (loader, props) => basePage(loader, props, 'admin');
 
 const DETAIL = ['donations', 'volunteers', 'volunteer-applications', 'inquiries'];
 const to = (path) => <Navigate to={path} replace />;
