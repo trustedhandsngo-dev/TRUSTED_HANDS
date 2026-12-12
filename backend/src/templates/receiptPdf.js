@@ -77,15 +77,16 @@ export function renderReceiptPdf(receipt, { logo, signature, seal, cancelled = f
     }
 
     y = Math.min(Math.max(y + 24, 640), 665);
-    // The signature is written across the seal, like a signed and stamped paper receipt.
-    if (seal) doc.image(seal, 445, y - 26, { fit: [80, 80] });
-    if (signature) doc.image(signature, 415, y + 2, { fit: [130, 46], align: 'center', valign: 'center' });
-    write(org.signatoryName || 'Authorised signatory', 300, y + 58, { size: 10, bold: true, width: 245, align: 'right' });
-    if (org.signatoryTitle) write(org.signatoryTitle, 300, doc.y, { size: 9, color: '#6B7770', width: 245, align: 'right' });
-    write(org.footerNote || 'This receipt was issued after the payment was verified.', 50, 748, { size: 8, color: '#6B7770', width: 495 });
-    if (org.verifyUrl) write(`Verify this receipt: ${org.verifyUrl}`, 50, 772, { size: 8, color: colour, width: 495, lineBreak: false });
+    // The seal and the signature sit side by side and never overlap.
+    if (seal) doc.image(seal, 325, y - 22, { fit: [84, 84], align: 'center', valign: 'center' });
+    if (signature) doc.image(signature, 425, y + 2, { fit: [120, 46], align: 'center', valign: 'center' });
+    write('Authorised signatory', 300, y + 66, { size: 10, bold: true, width: 245, align: 'right' });
+    // Wording left over from the demonstration data is never printed on a receipt.
+    const demoWording = /demonstration|sample|not valid for any legal/i;
+    const footer = org.footerNote && !demoWording.test(org.footerNote) ? org.footerNote : 'This receipt was issued after the payment was verified.';
+    write(footer, 50, 748, { size: 8, color: '#6B7770', width: 495 });
+    if (org.verifyUrl && !s.isSample) write(`Verify this receipt: ${org.verifyUrl}`, 50, 772, { size: 8, color: colour, width: 495, lineBreak: false });
 
-    if (s.isSample) write('SAMPLE DEMONSTRATION RECEIPT — NOT A REAL DONATION', 50, 18, { size: 9, bold: true, color: '#A33A2B', width: 495, align: 'center' });
     if (cancelled) {
       doc.save().rotate(-35, { origin: [297, 420] }).opacity(0.28);
       write('CANCELLED', 80, 380, { size: 84, bold: true, color: '#A33A2B', width: 440, align: 'center' });
