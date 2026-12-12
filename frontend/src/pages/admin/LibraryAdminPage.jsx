@@ -31,8 +31,8 @@ export default function LibraryAdminPage() {
     { name: 'description', label: 'Description', type: 'textarea', maxLength: 2000 },
     { name: 'file', label: 'File', type: 'media', kind: 'private-document', required: true, hint: 'Files are stored privately and released only according to the settings below.' },
     { name: 'campaign', label: 'Related campaign', type: 'relation', source: campaignSource },
-    { name: 'visibility', label: 'Who can open it', type: 'select', options: [{ value: 'public', label: 'Everyone' }, { value: 'private', label: 'Staff only' }], default: 'private' },
-    { name: 'published', label: 'Published', type: 'checkbox' },
+    { name: 'visibility', label: 'Who can open it', type: 'select', options: [{ value: 'public', label: 'Everyone' }, { value: 'private', label: 'Staff only' }], default: 'public', hint: 'A report appears on the website only when this is Everyone and Published is ticked.' },
+    { name: 'published', label: 'Published', type: 'checkbox', default: true },
     { name: 'downloadEnabled', label: 'Allow download', type: 'checkbox', default: true },
     { name: 'archived', label: 'Archived', type: 'checkbox' },
   ];

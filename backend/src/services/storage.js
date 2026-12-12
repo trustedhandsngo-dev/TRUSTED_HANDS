@@ -89,7 +89,12 @@ const drivers = {
         ...(media.resourceType !== 'raw' && { format: media.filename.split('.').pop() }),
       });
       const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
-      if (!response.ok) throw new ApiError(502, 'The file could not be retrieved from storage');
+      if (!response.ok) {
+        // Cloudinary says why in a header; for PDFs the usual cause is its "PDF and ZIP delivery" security setting.
+        const reason = response.headers.get('x-cld-error') || '';
+        logger.warn('Stored file could not be retrieved', { status: response.status, reason, resourceType: media.resourceType, visibility: media.visibility });
+        throw new ApiError(502, `The file could not be retrieved from storage (HTTP ${response.status})`);
+      }
       return Buffer.from(await response.arrayBuffer());
     },
   },

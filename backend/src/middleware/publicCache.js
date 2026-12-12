@@ -19,7 +19,8 @@ const PUBLIC_READS = [
 // Words that mean "private or management route", whatever the pattern above allows.
 const NEVER = /\/(manage|options|performance|file|feedback|volunteer-options)(\/|$)/;
 
-export const PUBLIC_CACHE = 'public, max-age=30, s-maxage=60, stale-while-revalidate=3600';
+// Kept short so a report or campaign saved in the admin panel shows on the website within about a minute.
+export const PUBLIC_CACHE = 'public, max-age=0, s-maxage=15, stale-while-revalidate=45';
 
 export function publicCache(req, res, next) {
   const cacheable = req.method === 'GET'
