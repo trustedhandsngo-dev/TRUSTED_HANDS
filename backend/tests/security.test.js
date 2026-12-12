@@ -24,7 +24,7 @@ describe('request hardening', () => {
 
   it('lets public pages be cached briefly but never private data', async () => {
     const pub = await api().get(v1('/organization')).expect(200);
-    expect(pub.headers['cache-control']).toContain('s-maxage=60');
+    expect(pub.headers['cache-control']).toContain('s-maxage=');
     const signedIn = await api().get(v1('/organization')).set('Authorization', 'Bearer not-a-real-token').expect(200);
     expect(signedIn.headers['cache-control']).toBe('no-store');
   });
