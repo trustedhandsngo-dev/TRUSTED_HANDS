@@ -192,10 +192,10 @@ const OFFICE = {
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
 };
-const LIMITS = { image: 5 * MB, video: 50 * MB, raw: 30 * MB };
+const LIMITS = { image: 5 * MB, video: 50 * MB, raw: 50 * MB };
 /** Reports and library files may be large scans, so images in these collections get the document limit too. */
 const DOCUMENT_PURPOSES = new Set(['document', 'private-document', 'record-document']);
-const limitFor = (resourceType, purpose) => (DOCUMENT_PURPOSES.has(purpose) && resourceType !== 'video' ? 30 * MB : LIMITS[resourceType]);
+const limitFor = (resourceType, purpose) => (DOCUMENT_PURPOSES.has(purpose) && resourceType !== 'video' ? 50 * MB : LIMITS[resourceType]);
 
 /** What each upload purpose may contain and whether the file is private. */
 export const PURPOSES = {
