@@ -25,6 +25,8 @@ const schema = z.object({
   CLOUDINARY_API_KEY: optional,
   CLOUDINARY_API_SECRET: optional,
   CLOUDINARY_FOLDER: z.string().default('ngo-platform'),
+  /** Largest image or document the storage plan accepts, in MB. Cloudinary's free plan allows 10; paid plans allow 20 to 40. */
+  STORAGE_MAX_FILE_MB: z.coerce.number().positive().max(500).default(10),
   ALLOW_LOCAL_STORAGE: bool(false),
   UPLOAD_DIR: z.string().default('uploads'),
   BREVO_API_KEY: optional,
@@ -62,6 +64,7 @@ export function loadEnv(source = process.env) {
     origins: [...new Set(origins)],
     cookieSecure: e.COOKIE_SECURE ? e.COOKIE_SECURE === 'true' : isProd,
     storageDriver: cloudinary ? 'cloudinary' : 'local',
+    storageMaxBytes: cloudinary ? Math.round(e.STORAGE_MAX_FILE_MB * 1024 * 1024) : Infinity,
     emailLive: Boolean(e.BREVO_API_KEY && e.BREVO_SENDER_EMAIL),
     refreshDays: Number.parseInt(e.REFRESH_TOKEN_EXPIRES_IN, 10),
   });

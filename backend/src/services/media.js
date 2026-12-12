@@ -182,6 +182,7 @@ import {
 import { storage } from './storage.js';
 import { ApiError, badRequest, conflict } from '../utils/ApiError.js';
 import { logger } from '../utils/logger.js';
+import { env } from '../config/env.js';
 
 const MB = 1024 * 1024;
 export const MAX_UPLOAD_BYTES = 50 * MB;
@@ -195,7 +196,11 @@ const OFFICE = {
 const LIMITS = { image: 5 * MB, video: 50 * MB, raw: 50 * MB };
 /** Reports and library files may be large scans, so images in these collections get the document limit too. */
 const DOCUMENT_PURPOSES = new Set(['document', 'private-document', 'record-document']);
-const limitFor = (resourceType, purpose) => (DOCUMENT_PURPOSES.has(purpose) && resourceType !== 'video' ? 50 * MB : LIMITS[resourceType]);
+const limitFor = (resourceType, purpose) => {
+  const ours = DOCUMENT_PURPOSES.has(purpose) && resourceType !== 'video' ? 50 * MB : LIMITS[resourceType];
+  // The storage plan has its own ceiling for images and documents, so say so before the upload is attempted.
+  return resourceType === 'video' ? ours : Math.min(ours, env.storageMaxBytes);
+};
 
 /** What each upload purpose may contain and whether the file is private. */
 export const PURPOSES = {
