@@ -88,8 +88,9 @@ export async function buildPdf(receipt) {
   // Contact details are always the ones on the website now, so a changed phone or address shows on every PDF.
   const contact = Object.fromEntries(['address', 'phone', 'email'].map((k) => [k, current[k] || snap[k]]));
   const view = { ...receipt.toObject?.() ?? receipt, snapshot: { ...(receipt.snapshot.toObject?.() ?? receipt.snapshot), organisation: { ...(snap.toObject?.() ?? snap), ...contact } } };
-  // A signature uploaded in the admin panel wins; otherwise the bundled one is used.
-  const signature = (await imageFor(snap.signature)) ?? (await asset('signature.png'));
+  // The official signature bundled with the app is always used. A signature saved in the admin panel
+  // (the demonstration data includes a sample one) is only a fallback if the bundled file is missing.
+  const signature = (await asset('signature.png')) ?? (await imageFor(snap.signature));
   return renderReceiptPdf(view, { logo: await imageFor(logo), signature, seal: await asset('seal.png'), cancelled: !receipt.active });
 }
 

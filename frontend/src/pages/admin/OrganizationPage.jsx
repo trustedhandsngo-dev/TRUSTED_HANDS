@@ -75,7 +75,7 @@ const SECTIONS = {
       { name: 'prefix', label: 'Receipt number prefix', required: true, maxLength: 12 },
       { name: 'signatoryName', label: 'Signatory name', maxLength: 120 },
       { name: 'signatoryTitle', label: 'Signatory title', maxLength: 120 },
-      { name: 'signature', label: 'Signature image', type: 'media', kind: 'image' },
+      { name: 'signature', label: 'Signature image', type: 'media', kind: 'image', hint: 'Receipts use the official signature built into the website. This image is used only if that file is missing.' },
       { name: 'footerNote', label: 'Footer note', type: 'textarea', rows: 2, maxLength: 600 },
     ] },
   ] },
