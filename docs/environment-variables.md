@@ -24,6 +24,7 @@ Templates: `backend/.env.example`, `frontend/.env.example`, and `.env.example` (
 | `CLOUDINARY_API_KEY` | For Cloudinary | | Secret |
 | `CLOUDINARY_API_SECRET` | For Cloudinary | | Secret |
 | `CLOUDINARY_FOLDER` | | `ngo-platform` | |
+| `STORAGE_MAX_FILE_MB` | | `10` | Largest image or document the storage plan accepts. Cloudinary's free plan allows 10 MB; raise this only after upgrading the plan (Plus 20, Advanced 40). |
 | `ALLOW_LOCAL_STORAGE` | | `false` | Must be `true` to run production without Cloudinary |
 | `UPLOAD_DIR` | | `uploads` | Local storage folder |
 | `BREVO_API_KEY` | For email | | Secret |

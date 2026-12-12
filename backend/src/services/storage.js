@@ -5,6 +5,7 @@ import { v2 as cloudinary } from 'cloudinary';
 import { env } from '../config/env.js';
 import { ApiError } from '../utils/ApiError.js';
 import { randomToken } from '../utils/crypto.js';
+import { logger } from '../utils/logger.js';
 
 if (env.storageDriver === 'cloudinary') {
   cloudinary.config({
@@ -13,6 +14,25 @@ if (env.storageDriver === 'cloudinary') {
     api_secret: env.CLOUDINARY_API_SECRET,
     secure: true,
   });
+}
+
+/**
+ * Turns Cloudinary's own error into something an administrator can act on.
+ * The detail is safe to show because only signed-in staff can upload.
+ */
+export function storageError(error) {
+  const detail = String(error?.message ?? '').replace(/\s+/g, ' ').slice(0, 200);
+  logger.warn('Storage upload failed', { httpCode: error?.http_code, detail });
+  const tooLarge = /file size too large|too large|maximum is/i.exec(detail) || error?.http_code === 413;
+  if (tooLarge) {
+    const max = /maximum is (\d+)/i.exec(detail)?.[1];
+    const size = max ? ` (${Math.round(Number(max) / 1048576)} MB)` : '';
+    return new ApiError(413, `The file storage plan does not accept a file this large${size}. Make the file smaller, or move to a storage plan with a higher file limit.`);
+  }
+  if (error?.http_code === 401 || /invalid (api|signature|cloud)|unknown api key|must supply/i.test(detail)) {
+    return new ApiError(502, 'The file storage login details are wrong. Check the three CLOUDINARY_ values on the server.');
+  }
+  return new ApiError(502, `The file storage service rejected the upload${detail ? `: ${detail}` : ''}`);
 }
 
 const localRoot = () => path.resolve(env.UPLOAD_DIR);
@@ -49,7 +69,7 @@ const drivers = {
             type: visibility === 'private' ? 'authenticated' : 'upload',
           },
           (error, result) => {
-            if (error) return reject(new ApiError(502, 'The file storage service rejected the upload'));
+            if (error) return reject(storageError(error));
             return resolve({ publicId: result.public_id, secureUrl: visibility === 'private' ? '' : result.secure_url, version: result.version, width: result.width, height: result.height });
           },
         );
