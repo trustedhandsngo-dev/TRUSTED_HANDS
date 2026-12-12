@@ -77,10 +77,10 @@ export function renderReceiptPdf(receipt, { logo, signature, seal, cancelled = f
     }
 
     y = Math.min(Math.max(y + 24, 640), 665);
-    // The seal sits to the left of the signature and slightly overlaps it, like a real stamp.
-    if (seal) doc.image(seal, 292, y - 22, { fit: [86, 86] });
-    if (signature) doc.image(signature, 385, y, { fit: [160, 44], align: 'right' });
-    write(org.signatoryName || 'Authorised signatory', 300, y + 50, { size: 10, bold: true, width: 245, align: 'right' });
+    // The signature is written across the seal, like a signed and stamped paper receipt.
+    if (seal) doc.image(seal, 445, y - 26, { fit: [80, 80] });
+    if (signature) doc.image(signature, 415, y + 2, { fit: [130, 46], align: 'center', valign: 'center' });
+    write(org.signatoryName || 'Authorised signatory', 300, y + 58, { size: 10, bold: true, width: 245, align: 'right' });
     if (org.signatoryTitle) write(org.signatoryTitle, 300, doc.y, { size: 9, color: '#6B7770', width: 245, align: 'right' });
     write(org.footerNote || 'This receipt was issued after the payment was verified.', 50, 748, { size: 8, color: '#6B7770', width: 495 });
     if (org.verifyUrl) write(`Verify this receipt: ${org.verifyUrl}`, 50, 772, { size: 8, color: colour, width: 495, lineBreak: false });
