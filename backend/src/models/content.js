@@ -404,6 +404,11 @@ export const HomeSection = model('HomeSection', makeSchema({
   buttons: [buttonSchema],
   items: [{ title: str(150), description: str(800), value: str(60), url: str(300), image: ref('Media'), _id: false }],
   reels: [{ title: str(150), video: ref('Media'), cover: ref('Media'), url: str(300), _id: false }],
+  // Google reviews section: where to read and write reviews, plus an optional rating summary.
+  reviewsUrl: str(1000),
+  reviewWriteUrl: str(1000),
+  rating: { type: Number, min: 0, max: 5 },
+  reviewCount: { type: Number, min: 0 },
   featured: [{ type: Schema.Types.ObjectId }],
   sortBy: { type: String, enum: ['recent', 'top'], default: 'recent' },
   limit: { type: Number, default: 3, min: 1, max: 12 },
