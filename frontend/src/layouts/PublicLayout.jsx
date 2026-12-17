@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useNavigation } from 'react-router';
 import { useSelector } from 'react-redux';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 import { Spinner } from '@/components/common/Feedback';
 
 export function SkipLink() {
@@ -27,6 +28,7 @@ export default function PublicLayout() {
         <Suspense fallback={<Spinner />}><Outlet /></Suspense>
       </main>
       <Footer />
+      <WhatsAppButton />
       <ScrollRestoration />
     </div>
   );
