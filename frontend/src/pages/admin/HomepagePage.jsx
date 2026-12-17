@@ -122,14 +122,14 @@ import { SECTION_TYPES } from '@/constants';
 const TYPE_LABELS = {
   hero: 'Opening banner', intro: 'Introduction', about: 'About us', stats: 'Impact figures', campaigns: 'Featured campaigns', steps: 'How it works',
   impact: 'What a gift does', occasions: 'Celebrate by giving', stories: 'Success stories', events: 'Upcoming events', news: 'Latest news', gallery: 'Gallery preview',
-  volunteer: 'Volunteer invitation', testimonials: 'Testimonials', reels: 'Short videos (reels)', donors: 'Supporters wall', transparency: 'Transparency', cta: 'Call to action', social: 'Social links', newsletter: 'Newsletter sign-up', contact: 'Contact', custom: 'Custom section',
+  volunteer: 'Volunteer invitation', testimonials: 'Testimonials', reviews: 'Google reviews', reels: 'Short videos (reels)', donors: 'Supporters wall', transparency: 'Transparency', cta: 'Call to action', social: 'Social links', newsletter: 'Newsletter sign-up', contact: 'Contact', custom: 'Custom section',
 };
 const EXPLAIN = {
-  donors: 'Shows verified donors who did not choose privacy, with their name, total given and photo.', stats: 'Figures come from Settings, under Impact figures.', events: 'Shows upcoming published events, or the ones you pick.', social: 'Links come from the Organization page.',
+  reviews: 'Shows reviews with a rating summary and two buttons: one to read all reviews and one to share a review. Google reviews cannot be pulled in automatically, so copy the ones you want to show into the list below, and only use words people have posted publicly.', donors: 'Shows verified donors who did not choose privacy, with their name, total given and photo.', stats: 'Figures come from Settings, under Impact figures.', events: 'Shows upcoming published events, or the ones you pick.', social: 'Links come from the Organization page.',
   contact: 'Contact details come from the Organization page.', testimonials: 'Add one point per quote: the name, the quote as the text and a role as the short value. Only use words people have agreed to share.', occasions: 'Lists the occasions donors can choose.', reels: 'Add up to 5 vertical videos. They scroll sideways on the homepage.', hero: 'The panel beside it shows the first featured campaign.',
 };
 const WITH = {
-  eyebrow: ['donors', 'reels', 'hero', 'intro', 'about', 'volunteer', 'cta', 'custom', 'campaigns', 'events', 'news', 'stories', 'gallery', 'stats', 'steps', 'transparency', 'impact', 'occasions', 'testimonials', 'social', 'newsletter', 'contact'],
+  eyebrow: ['donors', 'reviews', 'reels', 'hero', 'intro', 'about', 'volunteer', 'cta', 'custom', 'campaigns', 'events', 'news', 'stories', 'gallery', 'stats', 'steps', 'transparency', 'impact', 'occasions', 'testimonials', 'social', 'newsletter', 'contact'],
   image: ['hero', 'intro', 'about', 'impact', 'occasions', 'volunteer', 'cta', 'custom'],
   video: ['hero', 'volunteer', 'cta', 'custom'],
   items: ['steps', 'impact', 'transparency', 'testimonials', 'volunteer', 'cta', 'custom'],
@@ -163,6 +163,15 @@ function useSectionFields() {
       { name: 'value', label: 'Short value', maxLength: 60, hint: 'For example an amount.' },
       { name: 'url', label: 'Link', type: 'link' },
       { name: 'image', label: 'Image', type: 'media', kind: 'image' },
+    ] },
+    { name: 'reviewsUrl', label: 'Link to read all reviews', type: 'link', default: 'https://www.google.com/search?q=trusted%20hands%20welfare%20society%20agartala%20reviews', show: only(['reviews']), hint: 'Usually your Google reviews page.', span: 2 },
+    { name: 'reviewWriteUrl', label: 'Link to share a review', type: 'link', show: only(['reviews']), hint: 'Your Google "write a review" link. If empty, the link above is used.', span: 2 },
+    { name: 'rating', label: 'Average rating (0 to 5)', type: 'number', min: 0, max: 5, step: 0.1, omitEmpty: true, show: only(['reviews']), hint: 'Optional. Shown above the reviews. Enter 0 to hide it.' },
+    { name: 'reviewCount', label: 'Number of reviews', type: 'number', min: 0, step: 1, omitEmpty: true, show: only(['reviews']), hint: 'Optional.' },
+    { name: 'items', label: 'Reviews to show', type: 'repeater', itemLabel: 'review', titleKey: 'title', max: 12, show: only(['reviews']), fields: [
+      { name: 'title', label: 'Reviewer name', required: true, maxLength: 150 },
+      { name: 'value', label: 'Stars', type: 'select', required: true, options: ['5', '4', '3', '2', '1'].map((v) => ({ value: v, label: `${v} stars` })), default: '5' },
+      { name: 'description', label: 'Review', type: 'textarea', rows: 3, required: true, maxLength: 800, span: 2 },
     ] },
     { name: 'reels', label: 'Reels', type: 'repeater', itemLabel: 'reel', titleKey: 'title', max: 5, show: only(['reels']), fields: [
       { name: 'video', label: 'Video', type: 'media', kind: 'video', required: true, hint: 'Vertical (9:16) MP4 or WebM, under 50 MB.' },

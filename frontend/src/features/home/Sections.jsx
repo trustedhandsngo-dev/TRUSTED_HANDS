@@ -1930,6 +1930,7 @@ import { count } from '@/utils/format';
 import { cx } from '@/utils/cx';
 import { Reels } from './Reels';
 import { Donors } from './Donors';
+import { Reviews } from './Reviews';
 import { Slider, isFeaturedSet } from './Slider';
 
 const backgrounds = { paper: 'bg-paper', white: 'bg-white', tint: 'bg-tint', dark: 'on-dark bg-primary text-on-primary' };
@@ -2767,6 +2768,7 @@ export function HomeSection({ section, heroCampaign }) {
     case 'testimonials': return <Testimonials section={section} />;
     case 'reels': return <Reels section={section} />;
     case 'donors': return <Donors section={section} />;
+    case 'reviews': return <Reviews section={section} />;
     case 'transparency': return <Transparency section={section} />;
     case 'social': return <Social section={section} />;
     case 'newsletter': return <Newsletter section={section} />;

@@ -484,6 +484,8 @@ homeRoutes.use('/manage', manageRouter({
     buttons: z.array(z.strictObject({ label: text(60), url: link, style: z.enum(['primary', 'secondary']) })).max(4).optional(),
     items: z.array(z.strictObject({ title: text(150), description: optionalText(800), value: optionalText(60), url: link.optional(), image: optionalId })).max(24).optional(),
     reels: z.array(z.strictObject({ title: optionalText(150), video: objectId, cover: optionalId, url: link.or(z.literal('')).optional() })).max(5, 'At most 5 reels').optional(),
+    reviewsUrl: link.or(z.literal('')).optional(), reviewWriteUrl: link.or(z.literal('')).optional(),
+    rating: z.number().min(0).max(5).nullable().optional(), reviewCount: z.number().int().min(0).max(10000000).nullable().optional(),
     featured: idList(24).optional(), limit: int(1, 12).optional(), sortBy: z.enum(['recent', 'top']).optional(), background: z.enum(['paper', 'white', 'tint', 'dark']).optional(),
     enabled: bool.optional(), displayOrder: int().optional(),
   }),
