@@ -211,9 +211,10 @@ describe('team, pages and organisation', () => {
     await admin.patch('/organization/manage').send({ social: { facebook: 'javascript:alert(1)' } }).expect(400);
     await admin.patch('/organization/manage').send({ donation: { bank: { accountHolder: 'x', ifsc: 'bad' } } }).expect(400);
     await admin.patch('/organization/manage').send({ colors: { primary: 'red;}', secondary: '#000000', accent: '#000000' } }).expect(400);
-    await admin.patch('/organization/manage').send({ registrations: [{ label: 'Shown', number: 'A1', visible: true }, { label: 'Hidden', number: 'B2', visible: false }] }).expect(200);
+    await admin.patch('/organization/manage').send({ registrations: [{ label: 'Shown', number: 'A1', visible: true }, { label: 'ISO 9001', visible: true }, { label: 'Hidden', number: 'B2', visible: false }] }).expect(200);
     const res = await api().get(v1('/organization')).expect(200);
-    expect(res.body.data.registrations.map((r) => r.label)).toEqual(['Shown']);
+    // A certificate with only a name still shows once it is marked visible.
+    expect(res.body.data.registrations.map((r) => r.label)).toEqual(['Shown', 'ISO 9001']);
   });
 });
 

@@ -291,7 +291,8 @@ organizationRoutes.get('/', async (_req, res) => {
   const { donation: _d, receipt: _r, tax, registrations, ...pub } = org;
   return ok(res, {
     ...pub,
-    registrations: (registrations ?? []).filter((r) => r.visible && (r.number || r.document)),
+    // A registration with only a name (for example an ISO certificate) is still worth showing once marked visible.
+    registrations: (registrations ?? []).filter((r) => r.visible),
     tax: tax?.enabled80G ? { enabled80G: true, statement: tax.statement } : { enabled80G: false },
   });
 });
