@@ -123,6 +123,15 @@
   .skeleton { @apply animate-pulse rounded-brand bg-line/70; }
 }
 
+/* Endless horizontal strip: the track holds two identical lists and slides by half its width. */
+@keyframes marquee-slide { to { transform: translateX(-50%); } }
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee-slide var(--marquee-seconds, 40s) linear infinite; will-change: transform; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee:focus .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}
 @keyframes ledger-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (prefers-reduced-motion: reduce) {
